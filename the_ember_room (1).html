@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Ember Room — Where Fire Meets Flavor. A steakhouse-inspired dining concept in Davao City.">
+<title>Home | The Ember Room</title>
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d99b4b;--dark:#171512;--alt:#211b16;--card:#29221b;--line:#493827}
+body{min-height:100vh;display:flex;flex-direction:column;font-family:Georgia,serif;background:var(--dark);color:#f5eee3}
+main{flex:1}
+p{line-height:1.8;color:#d4c9b9}
+h1,h2,h3{color:var(--gold)}
+h2{font-size:38px;text-align:center;margin-bottom:25px}
+a{color:var(--gold)}
+.center{text-align:center}
+[hidden]{display:none!important}
+
+/* header + pages */
+header{background:#100e0c;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #51402c}
+.logo{font-size:25px;font-weight:bold;letter-spacing:2px;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:18px}
+nav a{color:#fff;text-decoration:none;font-size:13px;transition:.3s}
+nav a:hover,nav a.active{color:var(--gold)}
+nav a.active{border-bottom:1px solid var(--gold)}
+section{display:block;position:relative;padding:90px 8%;min-height:80vh}
+.back{position:absolute;top:24px;left:8%;z-index:5;padding:9px 18px;border:1px solid var(--gold);background:rgba(0,0,0,.35);font:bold 14px Arial,sans-serif;text-decoration:none;transition:.3s}
+.back:hover{background:var(--gold);color:var(--dark)}
+section.active{display:block;animation:in .45s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+#about,#reservations,#gallery,#contact{background:var(--alt)}
+
+/* hero */
+.hero{min-height:90vh;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.75)),url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600") center/cover}
+section.hero.active{display:flex}
+.hero h1{font-size:clamp(45px,8vw,85px);letter-spacing:5px;margin-bottom:15px}
+.hero p{font-size:19px;margin-bottom:30px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}
+
+/* buttons */
+.btn{display:inline-block;background:var(--gold);color:var(--dark);padding:13px 27px;border:0;cursor:pointer;font:bold 16px Georgia,serif;text-decoration:none;transition:.3s}
+.btn:hover:not(:disabled){background:#fff;transform:translateY(-3px)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.sm{padding:11px 20px;font-size:13px}
+
+/* cards */
+.about-text{max-width:850px;margin:auto;text-align:center}
+.about-text p{margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);padding:25px;text-align:center;transition:.3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-7px);border-color:var(--gold)}
+.card h3{margin-bottom:12px}
+img.broken{background:#3a2c1e;font-size:0}
+.card img{width:100%;height:190px;object-fit:cover;margin-bottom:18px}
+.card .btn{margin-top:auto;align-self:center}
+.price{color:var(--gold);font-size:20px;font-weight:bold;margin-top:15px}
+.best-for{color:var(--gold);font:13px Arial,sans-serif;margin:14px 0 18px}
+.link{margin-top:14px;font:13px Arial,sans-serif}
+.note{max-width:650px;margin:50px auto 0;text-align:center}
+.note .btn{margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:35px}
+.grid img{width:100%;height:240px;object-fit:cover;transition:.3s}
+.grid img:hover{transform:scale(1.03)}
+
+/* menu tools */
+.tools{max-width:1100px;margin:35px auto 0;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+.tabs,.controls{display:flex;flex-wrap:wrap;gap:10px}
+.tab{background:none;color:#d4c9b9;border:1px solid #725536;padding:10px 18px;font:13px Arial,sans-serif;cursor:pointer;transition:.25s}
+.tab:hover{border-color:var(--gold);color:var(--gold)}
+.tab.active{background:var(--gold);border-color:var(--gold);color:var(--dark);font-weight:bold}
+.controls input,.controls select{width:auto;min-width:190px;margin:0;padding:10px 12px}
+
+/* forms */
+form{max-width:650px;margin:35px auto;background:#30251d;padding:30px}
+form h3{text-align:center;margin-bottom:18px}
+label{color:var(--gold)}
+input,select,textarea{width:100%;padding:13px;margin:10px 0 18px;background:var(--dark);color:#fff;border:1px solid #725536;font-family:Arial,sans-serif}
+.error{display:none;color:#ff7b7b;font:13px/1.5 Arial,sans-serif;margin:-10px 0 18px}
+.error.show{display:block}
+.error.show::before{content:"\26A0  "}
+.picker{background:var(--dark);border:1px solid #725536;padding:15px;margin:10px 0 18px;font-family:Arial,sans-serif}
+.picker.invalid,input.invalid,select.invalid,textarea.invalid{border-color:#ff5c5c;background:#2a1717}
+.form-banner{display:none;background:#3b1a1a;border:1px solid #ff5c5c;color:#ffb3b3;font:14px/1.5 Arial,sans-serif;padding:12px 15px;margin-bottom:20px}
+.form-banner.show{display:block}
+.form-banner.success{background:#1a2e1a;border-color:#5cb85c;color:#b6e6b6}
+
+/* calendar + time slots */
+.caption{color:var(--gold);font-size:14px;text-align:center;margin-bottom:10px}
+.week,.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.week span{text-align:center;color:#a8977f;font-size:12px;margin-bottom:6px}
+.day,.slot{background:#1f1a15;border:1px solid var(--gold);color:#f5eee3;font-family:Arial,sans-serif;cursor:pointer;transition:.2s;text-align:center}
+.day{padding:8px 0;font-size:15px;font-weight:bold}
+.day.empty{visibility:hidden}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.slot{padding:10px 4px;font-size:14px;font-weight:bold}
+small{display:block;font-size:10px;font-weight:normal;color:#a8977f;margin-top:2px}
+.day:hover:not(:disabled),.slot:hover:not(:disabled){background:#3a2c1e}
+.selected{background:var(--gold)!important;color:var(--dark)}
+.selected small{color:var(--dark)}
+.full{background:#2a1717;border-color:#5a2f2f;color:#b57a7a;cursor:not-allowed}
+.full small{color:#d98a8a}
+.day.full{text-decoration:line-through}
+.hint,.summary{font-size:14px;text-align:center;color:#a8977f}
+.summary{margin-top:14px;color:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:14px;font-size:12px;color:#d4c9b9}
+.dot{display:inline-block;width:11px;height:11px;margin-right:5px;border:1px solid var(--gold)}
+
+/* contact + reviews */
+.status{display:inline-block;padding:7px 16px;font:13px Arial,sans-serif;border:1px solid #5cb85c;color:#b6e6b6;background:#1a2e1a;margin-bottom:10px}
+.status.closed{border-color:#ff5c5c;color:#ffb3b3;background:#3b1a1a}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1100px;margin:50px auto 0}
+.contact-grid form{max-width:none;margin:0}
+.map{min-height:380px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0}
+.summary-box{text-align:center;margin:10px 0 5px;font-family:Arial,sans-serif;color:#d4c9b9}
+.big{display:block;color:var(--gold);font:44px Georgia,serif}
+.stars-line{color:var(--gold);font-size:22px;letter-spacing:3px}
+.review-text{font-style:italic}
+.review-name{margin-top:18px}
+.review-meta{color:#a8977f;font:12px Arial,sans-serif;margin-top:6px}
+.stars{display:flex;gap:6px}
+.stars button{background:none;border:0;cursor:pointer;font-size:34px;line-height:1;color:#5a4a38;transition:.15s}
+.stars button.on,.stars button.hover{color:var(--gold)}
+.stars button:hover{transform:scale(1.15)}
+
+footer{background:#100e0c;text-align:center;padding:35px 15px;border-top:1px solid var(--line)}
+footer p{font-size:13px;margin:8px}
+footer a{text-decoration:none;color:#d4c9b9;margin:0 6px}
+footer a:hover{color:var(--gold)}
+.footer-logo{font-size:25px;color:var(--gold)}
+
+@media(max-width:850px){
+header{flex-direction:column;gap:15px}
+nav{justify-content:center}
+section{padding:70px 6%}
+.back{left:6%;top:18px}
+.contact-grid{grid-template-columns:1fr}
+.map,.map iframe{min-height:300px}
+.controls{width:100%}
+.controls input,.controls select{flex:1;min-width:140px}
+}
+@media(max-width:480px){h2{font-size:30px}.week,.calendar{gap:4px}.day{font-size:13px;padding:6px 0}}
+
+
+/* Clear reservation availability states */
+.legend .dot.available{background:#254a31;border-color:#69b879}
+.legend .dot.full{background:#552323;border-color:#d47777}
+.legend .dot.chosen{background:var(--gold);border-color:var(--gold)}
+.day.available,.slot.available{border-color:#69b879}
+.day.full,.slot.full{background:#2a1717;border-color:#a94e4e;color:#f0aaaa}
+.day.selected,.slot.selected{background:var(--gold)!important;border:2px solid #ffe0a6;color:#171512;font-weight:bold}
+.day.selected small,.slot.selected small{color:#171512}
+.day:focus-visible,.slot:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.contact-detail a{word-break:break-word}
+
+
+/* Back to Home button on inner pages */
+.back-home-wrap {
+  width: min(1100px, 92%);
+  margin: 22px auto 0;
+}
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 17px;
+  border: 1px solid #d99b4b;
+  border-radius: 6px;
+  color: #d99b4b;
+  background: #211b16;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.back-home-btn:hover, .back-home-btn:focus-visible {
+  color: #171512;
+  background: #d99b4b;
+  transform: translateX(-2px);
+  outline: none;
+}
+
+
+/* Single-file page switching */
+.page{display:none}
+.page.active{display:block;animation:in .45s}
+section.hero.page.active{display:flex}
+
+</style>
+</head>
+<body>
+<header>
+  <a href="#home" class="logo">THE EMBER ROOM</a>
+  <nav aria-label="Main navigation">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#menu">Menu</a>
+<a href="#reservations">Reservations</a>
+<a href="#gallery">Gallery</a>
+<a href="#events">Events</a>
+<a href="#contact">Contact</a>
+<a href="#reviews">Reviews</a>
+  </nav>
+</header>
+<main>
+<section data-page="home" class="hero page" id="home">
+<div>
+<h1>THE EMBER ROOM</h1>
+<p>Where Fire Meets Flavor.</p>
+<p>Experience exceptional dining, premium steaks, and unforgettable moments.</p>
+<div class="row">
+<a class="btn" href="#menu">EXPLORE OUR MENU</a>
+<a class="btn" href="#reservations">RESERVATIONS</a>
+<a class="btn" href="#events">EVENTS</a>
+<a class="btn" href="#gallery">GALLERY</a>
+</div>
+</div>
+</section>
+<section class="page" data-page="about" id="about">
+<a class="back" href="#home">&larr; Back to Home</a>
+<div class="about-text">
+<h2>ABOUT US</h2>
+<p>Welcome to The Ember Room, a modern steakhouse inspired by the art of fire cooking and the beauty of good food.</p>
+<p>Located in Davao City, Philippines, our restaurant brings together delicious meals, warm hospitality, and an elegant dining atmosphere.</p>
+<p>Our goal is simple: to create memorable dining experiences through quality ingredients, great service, and passion for food.</p>
+<h3>OUR FOUNDERS</h3>
+<div class="cards">
+<div class="card"><h3>Alleah Kate Mangarin</h3><p>Co-Founder</p></div>
+<div class="card"><h3>Keziah Maslog</h3><p>Co-Founder</p></div>
+<div class="card"><h3>Asia Kate Tampon</h3><p>Co-Founder</p></div>
+</div>
+</div>
+</section>
+<section class="page" data-page="menu" id="menu">
+<a class="back" href="#home">&larr; Back to Home</a>
+<h2>OUR MENU</h2>
+<p class="center">Discover our selection of signature dishes.</p>
+<div class="tools">
+<div class="tabs" id="menuTabs">
+<button class="tab active" data-cat="all" type="button">All</button>
+<button class="tab" data-cat="grill" type="button">Steaks, Ribs &amp; Burgers</button>
+<button class="tab" data-cat="pasta" type="button">Pasta &amp; Pizza</button>
+<button class="tab" data-cat="dessert" type="button">Desserts</button>
+<button class="tab" data-cat="drink" type="button">Beverages</button>
+</div>
+<div class="controls">
+<input aria-label="Search the menu" id="menuSearch" placeholder="Search the menu..." type="search"/>
+<select aria-label="Sort dishes" id="menuSort">
+<option value="default">Sort: Featured</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+</select>
+</div>
+</div>
+<div class="cards" id="menuGrid">
+<div class="card" data-cat="grill">
+<img alt="Grilled steak" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600"/>
+<h3>Classic Grilled Steak</h3><p>Premium beef grilled to perfection.</p><div class="price">₱899</div>
+</div>
+<div class="card" data-cat="grill">
+<img alt="Barbecue ribs" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600"/>
+<h3>BBQ Beef Ribs</h3><p>Tender ribs with our signature sauce.</p><div class="price">₱699</div>
+</div>
+<div class="card" data-cat="pasta">
+<img alt="Pasta" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600"/>
+<h3>Creamy Mushroom Pasta</h3><p>Creamy pasta with mushrooms and herbs.</p><div class="price">₱349</div>
+</div>
+<div class="card" data-cat="pasta">
+<img alt="Pizza" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"/>
+<h3>Classic Pizza</h3><p>Freshly prepared with cheese and toppings.</p><div class="price">₱399</div>
+</div>
+<div class="card" data-cat="grill">
+<img alt="Burger" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"/>
+<h3>Ember Signature Burger</h3><p>Juicy beef patty with fresh ingredients.</p><div class="price">₱299</div>
+</div>
+<div class="card" data-cat="dessert">
+<img alt="Dessert" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600"/>
+<h3>Chocolate Dessert</h3><p>A sweet ending to your dining experience.</p><div class="price">₱199</div>
+</div>
+<div class="card" data-cat="drink">
+<img alt="Red wine" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600"/>
+<h3>House Red Wine</h3><p>A smooth glass of red wine that pairs well with our steaks.</p><div class="price">₱350</div>
+</div>
+<div class="card" data-cat="drink">
+<img alt="Cocktail" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600"/>
+<h3>Smoked Old Fashioned</h3><p>Whiskey, bitters, and orange peel with a smoky finish.</p><div class="price">₱380</div>
+</div>
+<div class="card" data-cat="drink">
+<img alt="Craft beer" src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=600"/>
+<h3>Cold Craft Beer</h3><p>Crisp, ice-cold beer to go with grilled dishes.</p><div class="price">₱180</div>
+</div>
+<div class="card" data-cat="drink">
+<img alt="Mango shake" src="https://images.unsplash.com/photo-1546173159-315724a31696?w=600"/>
+<h3>Fresh Mango Shake</h3><p>Sweet ripe mangoes blended with ice and milk.</p><div class="price">₱150</div>
+</div>
+<div class="card" data-cat="drink">
+<img alt="Iced tea" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600"/>
+<h3>Iced Tea</h3><p>Freshly brewed tea served cold with a slice of lemon.</p><div class="price">₱99</div>
+</div>
+<div class="card" data-cat="drink">
+<img alt="Coffee" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"/>
+<h3>Brewed Coffee</h3><p>Freshly brewed coffee, served hot after your meal.</p><div class="price">₱120</div>
+</div>
+</div>
+<p class="center" hidden="" id="menuEmpty" >No dishes match your search. Try another word or category.</p>
+<div class="note">
+<p>All prices are in Philippine pesos (₱). Please tell us about any food allergies in the Special Requests box when you reserve. Alcoholic drinks are for guests 18 years old and above.</p>
+<a class="btn" href="#reservations">RESERVE A TABLE</a>
+</div>
+</section>
+<section class="page" data-page="reservations" id="reservations">
+<a class="back" href="#home">&larr; Back to Home</a>
+<h2>MAKE A RESERVATION</h2>
+<p class="center">Reserve your table and enjoy an unforgettable experience.</p>
+<form id="reservationForm" novalidate="">
+<div class="form-banner" role="status" aria-live="polite"></div>
+<label for="name">Full Name</label>
+<input autocomplete="name" id="name" placeholder="Enter your full name (first and last name)" type="text"/>
+<div class="error" id="err-name"></div>
+<label for="email">Email Address</label>
+<input autocomplete="email" id="email" placeholder="Enter your email address" type="email"/>
+<div class="error" id="err-email"></div>
+<label for="phone">Contact Number</label>
+<input autocomplete="tel" id="phone" placeholder="Enter your 11-digit mobile number" type="tel"/>
+<div class="error" id="err-phone"></div>
+<label for="guests">Number of Guests</label>
+<select id="guests">
+<option value="">Select number of guests</option>
+<option>1 Person</option><option>2 People</option><option>3 People</option><option>4 People</option>
+<option>5 People</option><option>6 People</option><option>7+ People</option>
+</select>
+<div class="error" id="err-guests"></div>
+<label>Reservation Date</label>
+<input id="date" type="hidden"/>
+<div class="picker" id="dateBox">
+<div class="caption" id="calCaption"></div>
+<div class="week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+<div class="calendar" id="calendar"></div>
+<div class="legend">
+<span><i class="dot available"></i>Available</span>
+<span><i class="dot full"></i>Fully booked</span>
+<span><i class="dot chosen"></i>Selected</span>
+</div>
+</div>
+<div class="error" id="err-date"></div>
+<label>Reservation Time</label>
+<input id="time" type="hidden"/>
+<div class="picker" id="timeBox"><div id="slots"></div></div>
+<div class="error" id="err-time"></div>
+<label for="requests">Special Requests</label>
+<textarea id="requests" placeholder="Any special requests?" rows="4"></textarea>
+<button class="btn" id="submitBtn" type="submit">SUBMIT RESERVATION</button>
+</form>
+</section>
+<section class="page" data-page="gallery" id="gallery">
+<a class="back" href="#home">&larr; Back to Home</a>
+<h2>OUR GALLERY</h2>
+<p class="center">A glimpse of the Ember Room experience.</p>
+<div class="grid">
+<img alt="Restaurant interior" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600"/>
+<img alt="Fine dining" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600"/>
+<img alt="Grilled food" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600"/>
+<img alt="Restaurant table" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600"/>
+<img alt="Steak" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600"/>
+<img alt="Fine dining setup" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600"/>
+</div>
+</section>
+<section class="page" data-page="events" id="events">
+<a class="back" href="#home">&larr; Back to Home</a>
+<h2>EVENTS &amp; SPECIALS</h2>
+<p class="center">Make every occasion special with us.</p>
+<div class="cards">
+<div class="card">
+<img alt="Birthday celebration table" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600"/>
+<h3>Birthday Celebrations</h3>
+<p>Celebrate your special day with family and friends in our warm dining atmosphere.</p>
+<p class="best-for">Best for: groups of friends and family</p>
+<a class="btn sm" href="#reservations" data-occasion="Birthday%20Celebration">RESERVE FOR THIS</a>
+</div>
+<div class="card">
+<img alt="Romantic dinner setting" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600"/>
+<h3>Romantic Dinner</h3>
+<p>Enjoy a memorable evening with your special someone.</p>
+<p class="best-for">Best for: couples and anniversaries</p>
+<a class="btn sm" href="#reservations" data-occasion="Romantic%20Dinner">RESERVE FOR THIS</a>
+</div>
+<div class="card">
+<img alt="Family meal" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600"/>
+<h3>Family Gatherings</h3>
+<p>Bring everyone together for good food and meaningful moments.</p>
+<p class="best-for">Best for: bigger groups (choose 7+ People)</p>
+<a class="btn sm" href="#reservations" data-occasion="Family%20Gathering">RESERVE FOR THIS</a>
+</div>
+<div class="card">
+<img alt="Weekend special steak" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600"/>
+<h3>Weekend Specials</h3>
+<p>Discover special dishes and dining offers during selected weekends.</p>
+<p class="best-for">Best for: Saturdays and Sundays</p>
+<a class="btn sm" href="#reservations" data-occasion="Weekend%20Special">RESERVE FOR THIS</a>
+</div>
+</div>
+<div class="note">
+<h3>Planning something bigger?</h3>
+<p>Tell us about your occasion in the Special Requests box on the reservation page and our team will do our best to make it special.</p>
+<a class="btn" href="#reservations">MAKE A RESERVATION</a>
+</div>
+</section>
+<section class="page" data-page="contact" id="contact">
+<a class="back" href="#home">&larr; Back to Home</a>
+<h2>CONTACT US</h2>
+<p class="center">We would love to hear from you.</p>
+<div class="center"><span class="status" id="openStatus"></span></div>
+<div class="cards">
+<div class="card"><h3>Our Location</h3><p>Davao City, Philippines</p>
+<a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Davao+City+Philippines" rel="noopener" target="_blank">Open in Google Maps</a></div>
+<div class="card"><h3>Email Address</h3><p><a href="mailto:theemberroomdenniscie@gmail.com">theemberroomdenniscie@gmail.com</a></p>
+<a class="link" href="mailto:theemberroomdenniscie@gmail.com">Send an email</a></div>
+<div class="card"><h3>Phone Number</h3><p><a href="tel:09623209097">09623209097</a></p></div>
+<div class="card"><h3>Opening Hours</h3><p>Monday – Sunday</p><p>11:00 AM – 10:00 PM</p></div>
+</div>
+<div class="contact-grid">
+<form id="contactForm" novalidate="">
+<h3>Send Us a Message</h3>
+<div class="form-banner"></div>
+<label for="cName">Full Name</label>
+<input autocomplete="name" id="cName" placeholder="Enter your full name" type="text"/>
+<div class="error" id="err-cName"></div>
+<label for="cEmail">Email Address</label>
+<input autocomplete="email" id="cEmail" placeholder="Enter your email" type="email"/>
+<div class="error" id="err-cEmail"></div>
+<label for="cMessage">Message</label>
+<textarea id="cMessage" placeholder="How can we help you?" rows="5"></textarea>
+<div class="error" id="err-cMessage"></div>
+<button class="btn" type="submit">SEND MESSAGE</button>
+</form>
+<div class="map">
+<iframe allowfullscreen="" loading="lazy" src="https://www.google.com/maps?q=Davao+City,+Philippines&amp;output=embed" title="Map of Davao City"></iframe>
+</div>
+</div>
+</section>
+<section class="page" data-page="reviews" id="reviews">
+<a class="back" href="#home">&larr; Back to Home</a>
+<h2>GUEST EXPERIENCES</h2>
+<p class="center">What makes dining with us special.</p>
+<div class="summary-box" id="ratingSummary"></div>
+<div class="cards" id="reviewList"></div>
+<form id="reviewForm" novalidate="">
+<h3>Share Your Experience</h3>
+<div class="form-banner"></div>
+<label for="rName">Your Name</label>
+<input autocomplete="name" id="rName" placeholder="Enter your name" type="text"/>
+<div class="error" id="err-rName"></div>
+<label>Your Rating</label>
+<input id="rRating" type="hidden"/>
+<div class="picker stars" id="rRatingBox">
+<button aria-label="1 star" type="button">★</button><button aria-label="2 stars" type="button">★</button><button aria-label="3 stars" type="button">★</button><button aria-label="4 stars" type="button">★</button><button aria-label="5 stars" type="button">★</button>
+</div>
+<div class="error" id="err-rRating"></div>
+<label for="rComment">Your Review</label>
+<textarea id="rComment" maxlength="300" placeholder="Tell us about your visit (at least 10 characters)" rows="4"></textarea>
+<div class="error" id="err-rComment"></div>
+<button class="btn" type="submit">POST REVIEW</button>
+</form>
+</section>
+</main>
+<footer>
+  <div class="footer-logo">THE EMBER ROOM</div>
+  <p>Where Fire Meets Flavor.</p><p>Davao City, Philippines</p>
+  <p><a href="#home">Home</a> | <a href="#about">About</a> | <a href="#menu">Menu</a> | <a href="#reservations">Reservations</a> | <a href="#gallery">Gallery</a> | <a href="#events">Events</a> | <a href="#contact">Contact</a> | <a href="#reviews">Reviews</a></p>
+  <p>Website Created by: Alleah Kate Mangarin | Keziah Maslog | Asia Kate Tampon</p>
+  <p>© 2026 The Ember Room. All Rights Reserved.</p>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const load = key => { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } };
+const add = (key, value) => { try { localStorage.setItem(key, JSON.stringify([...load(key), value])); return true; } catch { return false; } };
+
+/* One-time review reset: clears reviews saved by the previous version.
+   New reviews submitted after this reset will continue to work normally. */
+try {
+  if (localStorage.getItem('emberReviewsReset2026') !== 'done') {
+    localStorage.removeItem('emberReviews');
+    localStorage.setItem('emberReviewsReset2026', 'done');
+  }
+} catch {}
+const note = (form, message, success=false) => {
+  const banner = form.querySelector('.form-banner');
+  if (!banner) return;
+  banner.textContent = `${success ? '✓' : 'Please note:'} ${message}`;
+  banner.className = `form-banner show${success ? ' success' : ''}`;
+};
+const setErr = (id, message) => {
+  const field = $(id), error = $('err-' + id);
+  if (field) field.classList.toggle('invalid', !!message);
+  if (error) { error.textContent = message; error.classList.toggle('show', !!message); }
+};
+const validate = (form, errors, failMessage) => {
+  let first = null;
+  Object.entries(errors).forEach(([id, message]) => { setErr(id, message); if (message && !first) first = id; });
+  if (first) {
+    note(form, failMessage);
+    const field = $(first);
+    field?.scrollIntoView({block:'center', behavior:'smooth'});
+    field?.focus();
+    return false;
+  }
+  return true;
+};
+document.addEventListener('input', event => {
+  const form = event.target.closest('form');
+  if (!form) return;
+  setErr(event.target.id, '');
+  form.querySelector('.form-banner')?.classList.remove('show');
+});
+document.addEventListener('change', event => {
+  if (event.target.closest('form')) setErr(event.target.id, '');
+});
+document.addEventListener('error', event => {
+  if (event.target.tagName === 'IMG') event.target.classList.add('broken');
+}, true);
+
+const checkName = value => !value ? 'Please enter your full name.'
+  : !/^[A-Za-zÀ-ÿ.'\- ]+$/.test(value) ? 'Please use letters for your name.'
+  : value.trim().split(/\s+/).length < 2 ? 'Please enter your first and last name.' : '';
+const checkEmail = value => {
+  const parts = value.toLowerCase().split('@');
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return 'Please enter a valid email address.';
+  if (!/^[a-z0-9._%+-]+$/.test(parts[0]) || /^\.|\.$|\.\./.test(parts[0]) || !/^([a-z0-9-]+\.)+[a-z]{2,}$/.test(parts[1])) return 'Please check your email address.';
+  return '';
+};
+const checkPhone = value => {
+  const digits = value.replace(/[\s\-()]/g, '');
+  return /^09\d{9}$/.test(digits) || /^\+639\d{9}$/.test(digits) ? '' : 'Enter a valid Philippine mobile number, such as 09XXXXXXXXX.';
+};
+const starText = n => '★'.repeat(n) + '☆'.repeat(5-n);
+
+/* Reservations: availability is saved in this browser for the website demonstration. */
+if ($('reservationForm')) {
+  const CAPACITY = 36, DAYS_AHEAD = 30;
+  const times = [];
+  for (let hour=11; hour<22; hour++) times.push(`${hour}:00`, `${hour}:30`);
+  const pad = n => String(n).padStart(2,'0');
+  const toISO = date => `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
+  const minutes = time => Number(time.split(':')[0])*60 + Number(time.split(':')[1]);
+  const formatTime = time => { const [h,m]=time.split(':').map(Number); return `${h%12||12}:${pad(m)} ${h>=12?'PM':'AM'}`; };
+  const formatDate = value => new Date(value+'T00:00:00').toLocaleDateString('en-PH',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  const guestCount = () => { const value=$('guests').value; return value ? (value.startsWith('7')?8:Number(value[0])) : 1; };
+  const bookings = () => load('emberBookings');
+  const seatsLeft = (date,time) => CAPACITY - bookings().filter(b=>b.date===date && b.time===time).reduce((sum,b)=>sum+Number(b.guests||1),0);
+  const passed = (date,time) => { const now=new Date(); return date===toISO(now) && minutes(time)<=now.getHours()*60+now.getMinutes()+60; };
+  const slotAvailable = (date,time,count) => !passed(date,time) && seatsLeft(date,time)>=count;
+  const dayAvailable = (date,count) => times.some(time=>slotAvailable(date,time,count));
+  function drawCalendar() {
+    const start=new Date(); start.setHours(0,0,0,0);
+    const end=new Date(start); end.setDate(end.getDate()+DAYS_AHEAD);
+    $('calCaption').textContent=`${start.toLocaleDateString('en',{month:'long',day:'numeric'})} – ${end.toLocaleDateString('en',{month:'long',day:'numeric',year:'numeric'})}`;
+    const offset=start.getDay();
+    let html='<div class="day empty" aria-hidden="true"></div>'.repeat(offset);
+    for(let i=0;i<=DAYS_AHEAD;i++) {
+      const date=new Date(start); date.setDate(start.getDate()+i);
+      const value=toISO(date), selected=value===$('date').value;
+      if(!dayAvailable(value,guestCount())) html+=`<button type="button" class="day full" disabled aria-label="${formatDate(value)} fully booked" title="Fully booked">${date.getDate()}<small>Full</small></button>`;
+      else html+=`<button type="button" class="day ${selected?'selected':'available'}" data-date="${value}" aria-pressed="${selected}">${date.getDate()}<small>${selected?'Selected':'Available'}</small></button>`;
+    }
+    $('calendar').innerHTML=html;
+  }
+  function drawSlots() {
+    const date=$('date').value, selected=$('time').value, count=guestCount();
+    if(!date) { $('slots').innerHTML='<p class="hint">Choose an available date to view reservation times.</p>'; return; }
+    const html=times.map(time=>{
+      if(passed(date,time)) return '';
+      const remaining=seatsLeft(date,time), chosen=time===selected;
+      if(remaining<count) return `<button type="button" class="slot full" disabled>${formatTime(time)}<small>Fully booked</small></button>`;
+      return `<button type="button" class="slot ${chosen?'selected':'available'}" data-time="${time}" aria-pressed="${chosen}">${formatTime(time)}<small>${chosen?'Selected':'Available'}</small></button>`;
+    }).join('');
+    $('slots').innerHTML=`<div class="slot-grid">${html}</div>${selected?`<p class="summary">Selected: ${formatDate(date)} at ${formatTime(selected)}</p>`:''}`;
+  }
+  function refreshAvailability() {
+    const date=$('date').value, time=$('time').value, count=guestCount();
+    if(date && !dayAvailable(date,count)) { $('date').value=''; $('time').value=''; }
+    else if(time && !slotAvailable(date,time,count)) $('time').value='';
+    drawCalendar(); drawSlots();
+  }
+  document.addEventListener('click', event=>{
+    const button=event.target.closest('[data-date],[data-time]');
+    if(!button || !$('reservationForm')?.contains(button)) return;
+    if(button.dataset.date) { $('date').value=button.dataset.date; $('time').value=''; }
+    else $('time').value=button.dataset.time;
+    setErr('date',''); setErr('time',''); refreshAvailability();
+  });
+  $('guests').addEventListener('change',refreshAvailability);
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('[data-occasion]');
+    if(link) $('requests').value=`Occasion: ${decodeURIComponent(link.dataset.occasion)}`;
+  });
+  $('reservationForm').addEventListener('submit',event=>{
+    event.preventDefault();
+    const value=id=>$(id).value.trim(), date=value('date'), time=value('time'), count=guestCount();
+    const errors={
+      name:checkName(value('name')), email:checkEmail(value('email')), phone:checkPhone(value('phone')),
+      guests:value('guests')?'':'Please select the number of guests.',
+      date:!date?'Please choose an available date.':dayAvailable(date,count)?'':'That date is fully booked. Please choose another date.',
+      time:!time?'Please choose an available time.':slotAvailable(date,time,count)?'':'That time is no longer available. Please choose another time.'
+    };
+    if(!validate(event.target,errors,'Please review the highlighted details and try again.')) return;
+    const reservation={name:value('name'),email:value('email'),phone:value('phone'),date,time,guests:count,guestLabel:value('guests'),requests:value('requests'),createdAt:new Date().toISOString()};
+    if(!add('emberBookings',reservation)) { note(event.target,'Your browser could not save this reservation. Please contact us by phone or email.',false); return; }
+    note(event.target,`Thank you, ${reservation.name}! Your reservation details have been saved on this device for ${formatDate(date)} at ${formatTime(time)} for ${reservation.guestLabel}. To confirm directly with our team, call 09623209097 or email theemberroomdenniscie@gmail.com.`,true);
+    event.target.reset(); $('date').value=''; $('time').value=''; refreshAvailability();
+  });
+  refreshAvailability();
+}
+
+/* Menu filters, search, and price sorting. */
+if($('menuGrid')) {
+  let category='all';
+  const grid=$('menuGrid'), cards=$$('#menuGrid .card');
+  cards.forEach(card=>card.dataset.price=card.querySelector('.price').textContent.replace(/\D/g,''));
+  function drawMenu() {
+    const query=$('menuSearch').value.trim().toLowerCase(), direction={low:1,high:-1}[$('menuSort').value]||0;
+    let visible=0;
+    [...cards].sort((a,b)=>direction*(Number(a.dataset.price)-Number(b.dataset.price))).forEach(card=>{
+      grid.append(card);
+      card.hidden=!((category==='all'||card.dataset.cat===category)&&card.textContent.toLowerCase().includes(query));
+      if(!card.hidden) visible++;
+    });
+    $('menuEmpty').hidden=visible>0;
+  }
+  $('menuTabs').addEventListener('click',event=>{
+    const button=event.target.closest('.tab'); if(!button)return;
+    category=button.dataset.cat;
+    $$('.tab').forEach(tab=>tab.classList.toggle('active',tab===button)); drawMenu();
+  });
+  $('menuSearch').addEventListener('input',drawMenu); $('menuSort').addEventListener('change',drawMenu);
+}
+
+/* Contact details and email inquiry form. */
+if($('openStatus')) {
+  const now=new Date(), minutesNow=now.getHours()*60+now.getMinutes(), open=minutesNow>=660&&minutesNow<1320;
+  $('openStatus').textContent=open?'● Open now · closes at 10:00 PM':'● Closed now · opens at 11:00 AM';
+  $('openStatus').classList.toggle('closed',!open);
+}
+if($('contactForm')) $('contactForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const name=$('cName').value.trim(), email=$('cEmail').value.trim(), message=$('cMessage').value.trim();
+  if(!validate(event.target,{cName:checkName(name),cEmail:checkEmail(email),cMessage:message.length<10?'Please write at least 10 characters.':''},'Please review the highlighted details and try again.'))return;
+  note(event.target,`Thank you, ${name}. Your email app will open with your message addressed to our team.`,true);
+  location.href='mailto:theemberroomdenniscie@gmail.com?subject='+encodeURIComponent(`Website inquiry from ${name}`)+'&body='+encodeURIComponent(`${message}\n\nFrom: ${name}\nReply to: ${email}`);
+});
+
+/* Guest reviews. Reviews are stored in this browser. */
+if($('reviewForm')) {
+  const seed=[];
+  const starButtons=$$('#rRatingBox button');
+  const paint=(className,count)=>starButtons.forEach((button,index)=>button.classList.toggle(className,index<count));
+  function drawReviews() {
+    const all=[...load('emberReviews').reverse(),...seed], list=$('reviewList');
+    list.replaceChildren(...all.map(review=>{
+      const card=document.createElement('article'); card.className='card';
+      const stars=document.createElement('h3'); stars.textContent=starText(review.rating);
+      const quote=document.createElement('p'); quote.className='review-text'; quote.textContent=`“${review.text}”`;
+      const name=document.createElement('h3'); name.className='review-name'; name.textContent=review.name;
+      card.append(stars,quote,name);
+      if(review.date){const date=document.createElement('div');date.className='review-meta';date.textContent=review.date;card.append(date);}
+      return card;
+    }));
+    if (!all.length) { $('ratingSummary').textContent='No guest reviews yet. Be the first to share your experience.'; return; }
+    const average=all.reduce((sum,review)=>sum+review.rating,0)/all.length;
+    $('ratingSummary').innerHTML=`<span class="big">${average.toFixed(1)}</span><span class="stars-line">${starText(Math.round(average))}</span><br>Based on ${all.length} guest experiences`;
+  }
+  starButtons.forEach((button,index)=>{
+    button.addEventListener('click',()=>{$('rRating').value=index+1;paint('on',index+1);setErr('rRating','');});
+    button.addEventListener('mouseenter',()=>paint('hover',index+1));
+    button.addEventListener('mouseleave',()=>paint('hover',0));
+  });
+  $('reviewForm').addEventListener('submit',event=>{
+    event.preventDefault();
+    const name=$('rName').value.trim(), comment=$('rComment').value.trim(), rating=Number($('rRating').value);
+    if(!validate(event.target,{rName:!name?'Please enter your name.':'',rRating:rating?'':'Please choose a star rating.',rComment:comment.length<10?'Please write at least 10 characters.':''},'Please review the highlighted details and try again.'))return;
+    const parts=name.split(/\s+/), displayName=parts.length>1?`${parts[0]} ${parts.at(-1)[0].toUpperCase()}.`:parts[0];
+    if(!add('emberReviews',{name:displayName,rating,text:comment,date:new Date().toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'})})) {note(event.target,'Your browser could not save this review. Please try again.',false);return;}
+    event.target.reset(); $('rRating').value=''; paint('on',0); drawReviews(); note(event.target,'Thank you for sharing your experience. Your review has been added on this device.',true);
+  });
+  drawReviews();
+}
+
+
+/* Page router: shows one section at a time based on the URL hash (#home, #menu, ...). */
+(() => {
+  const names = $$('.page').map(p => p.dataset.page);
+  const titles = {home:'Home',about:'About Us',menu:'Our Menu',reservations:'Reservations',gallery:'Gallery',events:'Events & Specials',contact:'Contact Us',reviews:'Guest Reviews'};
+  function show() {
+    let name = location.hash.slice(1);
+    if (!names.includes(name)) name = 'home';
+    $$('.page').forEach(p => p.classList.toggle('active', p.dataset.page === name));
+    $$('nav a').forEach(a => {
+      const on = a.getAttribute('href') === '#' + name;
+      a.classList.toggle('active', on);
+      on ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current');
+    });
+    document.title = `${titles[name]} | The Ember Room`;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+
+</script>
+</body>
+</html>
