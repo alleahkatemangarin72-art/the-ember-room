@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Ember Room — Where Fire Meets Flavor. A steakhouse-inspired dining concept in Davao City.">
+  <title>Reservations | The Ember Room</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">THE EMBER ROOM</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="menu.html">Menu</a>
+<a href="reservations.html">Reservations</a>
+<a href="gallery.html">Gallery</a>
+<a href="events.html">Events</a>
+<a href="contact.html">Contact</a>
+<a href="reviews.html">Reviews</a></nav>
+</header>
+<div class="back-home-wrap"><a class="back-home-btn" href="index.html" aria-label="Back to Home">&larr; Back to Home</a></div>
+
+<main>
+<section id="reservations">
+<h2>MAKE A RESERVATION</h2>
+<p class="center">Reserve your table and enjoy an unforgettable experience.</p>
+<form id="reservationForm" novalidate="">
+<div class="form-banner" role="status" aria-live="polite"></div>
+<label for="name">Full Name</label>
+<input autocomplete="name" id="name" placeholder="Enter your full name (first and last name)" type="text"/>
+<div class="error" id="err-name"></div>
+<label for="email">Email Address</label>
+<input autocomplete="email" id="email" placeholder="Enter your email address" type="email"/>
+<div class="error" id="err-email"></div>
+<label for="phone">Contact Number</label>
+<input autocomplete="tel" id="phone" placeholder="Enter your 11-digit mobile number" type="tel"/>
+<div class="error" id="err-phone"></div>
+<label for="guests">Number of Guests</label>
+<select id="guests">
+<option value="">Select number of guests</option>
+<option>1 Person</option><option>2 People</option><option>3 People</option><option>4 People</option>
+<option>5 People</option><option>6 People</option><option>7+ People</option>
+</select>
+<div class="error" id="err-guests"></div>
+<label>Reservation Date</label>
+<input id="date" type="hidden"/>
+<div class="picker" id="dateBox">
+<div class="caption" id="calCaption"></div>
+<div class="week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+<div class="calendar" id="calendar"></div>
+<div class="legend">
+<span><i class="dot available"></i>Available</span>
+<span><i class="dot full"></i>Fully booked</span>
+<span><i class="dot chosen"></i>Selected</span>
+</div>
+</div>
+<div class="error" id="err-date"></div>
+<label>Reservation Time</label>
+<input id="time" type="hidden"/>
+<div class="picker" id="timeBox"><div id="slots"></div></div>
+<div class="error" id="err-time"></div>
+<label for="requests">Special Requests</label>
+<textarea id="requests" placeholder="Any special requests?" rows="4"></textarea>
+<button class="btn" id="submitBtn" type="submit">SUBMIT RESERVATION</button>
+</form>
+</section>
+</main>
+<footer>
+  <div class="footer-logo">THE EMBER ROOM</div>
+  <p>Where Fire Meets Flavor.</p><p>Davao City, Philippines</p>
+  <p><a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="menu.html">Menu</a> | <a href="reservations.html">Reservations</a> | <a href="gallery.html">Gallery</a> | <a href="events.html">Events</a> | <a href="contact.html">Contact</a> | <a href="reviews.html">Reviews</a></p>
+  <p>Website Created by: Alleah Kate Mangarin | Keziah Maslog | Asia Kate Tampon</p>
+  <p>© 2026 The Ember Room. All Rights Reserved.</p>
+</footer>
+</body>
+</html>

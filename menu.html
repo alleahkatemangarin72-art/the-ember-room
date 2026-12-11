@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Ember Room — Where Fire Meets Flavor. A steakhouse-inspired dining concept in Davao City.">
+  <title>Our Menu | The Ember Room</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">THE EMBER ROOM</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="menu.html">Menu</a>
+<a href="reservations.html">Reservations</a>
+<a href="gallery.html">Gallery</a>
+<a href="events.html">Events</a>
+<a href="contact.html">Contact</a>
+<a href="reviews.html">Reviews</a></nav>
+</header>
+<div class="back-home-wrap"><a class="back-home-btn" href="index.html" aria-label="Back to Home">&larr; Back to Home</a></div>
+
+<main>
+<section id="menu">
+<h2>OUR MENU</h2>
+<p class="center">Discover our selection of signature dishes.</p>
+<div class="tools">
+<div class="tabs" id="menuTabs">
+<button class="tab active" data-cat="all" type="button">All</button>
+<button class="tab" data-cat="grill" type="button">Steaks, Ribs &amp; Burgers</button>
+<button class="tab" data-cat="pasta" type="button">Pasta &amp; Pizza</button>
+<button class="tab" data-cat="dessert" type="button">Desserts</button>
+<button class="tab" data-cat="drink" type="button">Beverages</button>
+</div>
+<div class="controls">
+<input aria-label="Search the menu" id="menuSearch" placeholder="Search the menu..." type="search"/>
+<select aria-label="Sort dishes" id="menuSort">
+<option value="default">Sort: Featured</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+</select>
+</div>
+</div>
+<div class="cards" id="menuGrid">
+<div class="card" data-cat="grill">
+<img alt="Grilled steak" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600"/>
+<h3>Classic Grilled Steak</h3><p>Premium beef grilled to perfection.</p><div class="price">₱899</div>
+</div>
+<div class="card" data-cat="grill">
+<img alt="Barbecue ribs" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600"/>
+<h3>BBQ Beef Ribs</h3><p>Tender ribs with our signature sauce.</p><div class="price">₱699</div>
+</div>
+<div class="card" data-cat="pasta">
+<img alt="Pasta" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600"/>
+<h3>Creamy Mushroom Pasta</h3><p>Creamy pasta with mushrooms and herbs.</p><div class="price">₱349</div>
+</div>
+<div class="card" data-cat="pasta">
+<img alt="Pizza" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"/>
+<h3>Classic Pizza</h3><p>Freshly prepared with cheese and toppings.</p><div class="price">₱399</div>
+</div>
+<div class="card" data-cat="grill">
+<img alt="Burger" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"/>
+<h3>Ember Signature Burger</h3><p>Juicy beef patty with fresh ingredients.</p><div class="price">₱299</div>
+</div>
+<div class="card" data-cat="dessert">
+<img alt="Dessert" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600"/>
+<h3>Chocolate Dessert</h3><p>A sweet ending to your dining experience.</p><div class="price">₱199</div>
+</div>
+<div class="card" data-cat="drink">
+<img alt="Red wine" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600"/>
+<h3>House Red Wine</h3><p>A smooth glass of red wine that pairs well with our steaks.</p><div class="price">₱350</div>
+</div>
+<div class="card" data-cat="drink">
+<img alt="Cocktail" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600"/>
+<h3>Smoked Old Fashioned</h3><p>Whiskey, bitters, and orange peel with a smoky finish.</p><div class="price">₱380</div>
+</div>
+<div class="card" data-cat="drink">
+<img alt="Craft beer" src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=600"/>
+<h3>Cold Craft Beer</h3><p>Crisp, ice-cold beer to go with grilled dishes.</p><div class="price">₱180</div>
+</div>
+<div class="card" data-cat="drink">
+<img alt="Mango shake" src="https://images.unsplash.com/photo-1546173159-315724a31696?w=600"/>
+<h3>Fresh Mango Shake</h3><p>Sweet ripe mangoes blended with ice and milk.</p><div class="price">₱150</div>
+</div>
+<div class="card" data-cat="drink">
+<img alt="Iced tea" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600"/>
+<h3>Iced Tea</h3><p>Freshly brewed tea served cold with a slice of lemon.</p><div class="price">₱99</div>
+</div>
+<div class="card" data-cat="drink">
+<img alt="Coffee" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"/>
+<h3>Brewed Coffee</h3><p>Freshly brewed coffee, served hot after your meal.</p><div class="price">₱120</div>
+</div>
+</div>
+<p class="center" hidden="" id="menuEmpty" >No dishes match your search. Try another word or category.</p>
+<div class="note">
+<p>All prices are in Philippine pesos (₱). Please tell us about any food allergies in the Special Requests box when you reserve. Alcoholic drinks are for guests 18 years old and above.</p>
+<a class="btn" href="reservations.html">RESERVE A TABLE</a>
+</div>
+</section>
+</main>
+<footer>
+  <div class="footer-logo">THE EMBER ROOM</div>
+  <p>Where Fire Meets Flavor.</p><p>Davao City, Philippines</p>
+  <p><a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="menu.html">Menu</a> | <a href="reservations.html">Reservations</a> | <a href="gallery.html">Gallery</a> | <a href="events.html">Events</a> | <a href="contact.html">Contact</a> | <a href="reviews.html">Reviews</a></p>
+  <p>Website Created by: Alleah Kate Mangarin | Keziah Maslog | Asia Kate Tampon</p>
+  <p>© 2026 The Ember Room. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
